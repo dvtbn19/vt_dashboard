@@ -8,7 +8,8 @@ import type { Artifact, ArtifactPreview } from "@/lib/types";
 
 const KIND_LABEL: Record<string, string> = { image: "Image", csv: "Table", markdown: "Report", plotly: "Chart" };
 
-export function Preview({ a, p }: { a: Artifact; p: ArtifactPreview }) {
+/** `downloadable` is false on public pages, which offer no downloads. */
+export function Preview({ a, p, downloadable = true }: { a: Artifact; p: ArtifactPreview; downloadable?: boolean }) {
   if (p.kind === "image" && p.url) {
     // eslint-disable-next-line @next/next/no-img-element -- short-lived signed URL on the API/storage origin
     return <img src={p.url} alt={a.description || a.name} className="mx-auto max-h-[640px] w-auto max-w-full rounded-lg bg-white" loading="lazy" />;
@@ -41,7 +42,7 @@ export function Preview({ a, p }: { a: Artifact; p: ArtifactPreview }) {
           </table>
         </div>
         <p className="hint mt-2">
-          First {p.rows?.length ?? 0} rows{p.truncated ? " — download the file for the rest" : ""}.
+          First {p.rows?.length ?? 0} rows{p.truncated && downloadable ? " — download the file for the rest" : ""}.
         </p>
       </div>
     );
@@ -50,7 +51,7 @@ export function Preview({ a, p }: { a: Artifact; p: ArtifactPreview }) {
     return (
       <div>
         <Markdown text={p.text} />
-        {p.truncated && <p className="hint mt-2">Preview cut off. Download the file for the full report.</p>}
+        {p.truncated && <p className="hint mt-2">{downloadable ? "Preview cut off. Download the file for the full report." : "Preview cut off."}</p>}
       </div>
     );
   }

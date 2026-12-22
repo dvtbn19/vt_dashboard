@@ -152,7 +152,7 @@ function FileDetails({
         )}
       </summary>
       <div className="mt-4">
-        {p?.ok ? <Preview a={a} p={p.preview} /> : <p className="text-muted">Preview unavailable{p ? `: ${p.error}` : "."}</p>}
+        {p?.ok ? <Preview a={a} p={p.preview} downloadable={lab} /> : <p className="text-muted">Preview unavailable{p ? `: ${p.error}` : "."}</p>}
       </div>
     </details>
   );
